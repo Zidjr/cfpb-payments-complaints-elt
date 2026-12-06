@@ -1,0 +1,28 @@
+# Virtual environments & caches
+.venv/
+.uv-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Raw data, state, warehouse binaries & model artifacts (regenerated via Makefile)
+data/raw/
+data/state/
+data/warehouse/
+*.duckdb
+*.duckdb.wal
+artifacts/*.joblib
+artifacts/*.pkl
+
+# dbt build outputs & local telemetry cookie
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/
+**/.user.yml
+
+# OS & editor junk
+.DS_Store
+*.swp
+.env
