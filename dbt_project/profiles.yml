@@ -1,0 +1,8 @@
+cfpb_payments_elt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('CFPB_DUCKDB_PATH', '../data/warehouse/cfpb.duckdb') }}"
+      schema: main
+      threads: 4

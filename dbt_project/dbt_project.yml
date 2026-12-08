@@ -1,0 +1,37 @@
+name: "cfpb_payments_elt"
+version: "1.0.0"
+config-version: 2
+
+profile: "cfpb_payments_elt"
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  raw_data_glob: "../data/raw/product=*/year_month=*/complaints.jsonl"
+
+models:
+  cfpb_payments_elt:
+    +persist_docs:
+      relation: true
+      columns: true
+    bronze:
+      +schema: bronze
+      +materialized: view
+      +tags: ["bronze"]
+    silver:
+      +schema: silver
+      +materialized: table
+      +tags: ["silver"]
+    gold:
+      +schema: gold
+      +materialized: table
+      +tags: ["gold"]

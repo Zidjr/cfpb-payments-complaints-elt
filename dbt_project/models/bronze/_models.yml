@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: bronze_complaints
+    description: Raw newline-delimited CFPB complaint JSONL partitions loaded via DuckDB read_json.
+    columns:
+      - name: complaint_id
+        tests:
+          - not_null
+      - name: _ingested_file
+        tests:
+          - not_null

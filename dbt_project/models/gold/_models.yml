@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Calendar dimension for complaint received dates.
+    columns:
+      - name: date_day
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_company
+    description: Financial institution dimension.
+    columns:
+      - name: company_key
+        tests:
+          - unique
+          - not_null
+      - name: company
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_product_issue
+    description: Conformed product/sub-product/issue/sub-issue taxonomy dimension.
+    columns:
+      - name: product_issue_key
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_complaints
+    description: Complaint fact table linking date, company, and product-issue dimensions.
+    columns:
+      - name: complaint_id
+        tests:
+          - unique
+          - not_null
+      - name: date_day
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_day
+      - name: company_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_company')
+              field: company_key
+      - name: product_issue_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_product_issue')
+              field: product_issue_key
+
+  - name: mart_payments_sla_monthly
+    description: Monthly SLA and restitution rates by product and submission channel.
+    columns:
+      - name: year_month
+        tests:
+          - not_null
+      - name: total_complaints
+        tests:
+          - not_null
+
+  - name: mart_company_relief_benchmark
+    description: Institution-level complaint volume, timely SLA, and relief rates.
+    columns:
+      - name: company
+        tests:
+          - unique
+          - not_null
+
+  - name: mart_ml_complaint_features
+    description: Resolved complaints with 16-day lagged company and issue relief rates.
+    columns:
+      - name: complaint_id
+        tests:
+          - unique
+          - not_null
+      - name: is_monetary_relief
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
