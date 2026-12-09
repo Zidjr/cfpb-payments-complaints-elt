@@ -1,0 +1,229 @@
+{
+  "split": {
+    "total_resolved_complaints": 385650,
+    "train_rows": 300414,
+    "val_rows": 51781,
+    "test_rows": 33455,
+    "train_range": [
+      "2024-01-01",
+      "2025-06-30"
+    ],
+    "val_range": [
+      "2025-07-01",
+      "2025-09-30"
+    ],
+    "test_range": [
+      "2025-10-01",
+      "2025-11-30"
+    ],
+    "train_base_rate": 0.09924637333812672,
+    "val_base_rate": 0.10917131766478051,
+    "test_base_rate": 0.11439246749364819,
+    "text_source": "structured_issue_taxonomy"
+  },
+  "champion_model": "lightgbm",
+  "escalation_cutoffs_val": {
+    "f1_optimal": 0.21884608791786503,
+    "top10_queue_cutoff": 0.3227094208392075,
+    "top25_queue_cutoff": 0.16472200566479778
+  },
+  "validation_comparison": [
+    {
+      "model": "lightgbm",
+      "val_f1_threshold": 0.21884608791786503,
+      "base_rate": 0.10917131766478051,
+      "pr_auc": 0.3817095886508791,
+      "roc_auc": 0.8465535993215934,
+      "brier_score": 0.07978145901477474,
+      "precision_at_10pct": 0.425453843182696,
+      "capture_at_10pct": 0.38970458163806826,
+      "lift_at_10pct": 3.8971210779839347,
+      "precision_at_20pct": 0.33149864812668983,
+      "capture_at_20pct": 0.6072881655758005,
+      "f1": 0.43217665615141954
+    },
+    {
+      "model": "xgboost",
+      "val_f1_threshold": 0.23102596402168274,
+      "base_rate": 0.10917131766478051,
+      "pr_auc": 0.37591511161916624,
+      "roc_auc": 0.844042623625112,
+      "brier_score": 0.08006983827293501,
+      "precision_at_10pct": 0.421591348010815,
+      "capture_at_10pct": 0.38616663718379624,
+      "lift_at_10pct": 3.8617409501765456,
+      "precision_at_20pct": 0.32560834298957125,
+      "capture_at_20pct": 0.5964974349902706,
+      "f1": 0.4307692307692308
+    },
+    {
+      "model": "logistic_tfidf",
+      "val_f1_threshold": 0.7152514708709763,
+      "base_rate": 0.10917131766478051,
+      "pr_auc": 0.35828284190722726,
+      "roc_auc": 0.8341972067480614,
+      "brier_score": 0.1935496732395711,
+      "precision_at_10pct": 0.40054074932406336,
+      "capture_at_10pct": 0.36688483990801346,
+      "lift_at_10pct": 3.668919253626274,
+      "precision_at_20pct": 0.3182696021629973,
+      "capture_at_20pct": 0.5830532460640367,
+      "f1": 0.4135757894045822
+    },
+    {
+      "model": "historical_rate_baseline",
+      "val_f1_threshold": 0.2026009582477755,
+      "base_rate": 0.10917131766478051,
+      "pr_auc": 0.2629195799332574,
+      "roc_auc": 0.770784702703754,
+      "brier_score": 0.08782680577988965,
+      "precision_at_10pct": 0.31170336037079954,
+      "capture_at_10pct": 0.28551211745975585,
+      "lift_at_10pct": 2.8551763140563193,
+      "precision_at_20pct": 0.2753959057551178,
+      "capture_at_20pct": 0.5045108791791969,
+      "f1": 0.3573244064224165
+    }
+  ],
+  "held_out_future_test": {
+    "historical_rate_baseline": {
+      "base_rate": 0.11439246749364819,
+      "pr_auc": 0.2722550679055556,
+      "roc_auc": 0.7726419967143137,
+      "brier_score": 0.09091943281567708,
+      "precision_at_10pct": 0.3142002989536622,
+      "capture_at_10pct": 0.2746276456754638,
+      "lift_at_10pct": 2.746686961456694,
+      "precision_at_20pct": 0.295471528919444,
+      "capture_at_20pct": 0.5165926313038934,
+      "f1": 0.3753782148260212
+    },
+    "logistic_tfidf": {
+      "base_rate": 0.11439246749364819,
+      "pr_auc": 0.34855130434017656,
+      "roc_auc": 0.8163747408903415,
+      "brier_score": 0.21237274124410238,
+      "precision_at_10pct": 0.38714499252615847,
+      "capture_at_10pct": 0.33838515808727465,
+      "lift_at_10pct": 3.384357388283938,
+      "precision_at_20pct": 0.32013151995217454,
+      "capture_at_20pct": 0.5597073425659785,
+      "f1": 0.40566923221325324
+    },
+    "lightgbm": {
+      "base_rate": 0.11439246749364819,
+      "pr_auc": 0.3673615864445387,
+      "roc_auc": 0.8256228774121641,
+      "brier_score": 0.08511349532094785,
+      "precision_at_10pct": 0.4125560538116592,
+      "capture_at_10pct": 0.36059576691925793,
+      "lift_at_10pct": 3.606496676318019,
+      "precision_at_20pct": 0.33014497085637423,
+      "capture_at_20pct": 0.5772145283511889,
+      "f1": 0.42174493885520503
+    },
+    "xgboost": {
+      "base_rate": 0.11439246749364819,
+      "pr_auc": 0.366427325185716,
+      "roc_auc": 0.8246709551191505,
+      "brier_score": 0.08518485625974448,
+      "precision_at_10pct": 0.4086696562032885,
+      "capture_at_10pct": 0.3571988502743663,
+      "lift_at_10pct": 3.5725224322657474,
+      "precision_at_20pct": 0.3285009714541922,
+      "capture_at_20pct": 0.57434021426705,
+      "f1": 0.41781775350679945
+    }
+  },
+  "top_phrases": {
+    "increases_relief": [
+      {
+        "phrase": "fees",
+        "weight": 0.675
+      },
+      {
+        "phrase": "charged",
+        "weight": 0.4163
+      },
+      {
+        "phrase": "purchase",
+        "weight": 0.4046
+      },
+      {
+        "phrase": "problem",
+        "weight": 0.3949
+      },
+      {
+        "phrase": "fees problem",
+        "weight": 0.3447
+      },
+      {
+        "phrase": "account not",
+        "weight": 0.337
+      },
+      {
+        "phrase": "receive terms",
+        "weight": 0.337
+      },
+      {
+        "phrase": "terms advertised",
+        "weight": 0.337
+      },
+      {
+        "phrase": "add",
+        "weight": 0.3344
+      },
+      {
+        "phrase": "add products",
+        "weight": 0.3344
+      }
+    ],
+    "decreases_relief": [
+      {
+        "phrase": "report",
+        "weight": -0.702
+      },
+      {
+        "phrase": "application denied",
+        "weight": -0.6654
+      },
+      {
+        "phrase": "card application",
+        "weight": -0.6654
+      },
+      {
+        "phrase": "denied",
+        "weight": -0.6654
+      },
+      {
+        "phrase": "application",
+        "weight": -0.6386
+      },
+      {
+        "phrase": "credit",
+        "weight": -0.4913
+      },
+      {
+        "phrase": "improper",
+        "weight": -0.4388
+      },
+      {
+        "phrase": "improper use",
+        "weight": -0.4388
+      },
+      {
+        "phrase": "use report",
+        "weight": -0.4388
+      },
+      {
+        "phrase": "report credit",
+        "weight": -0.3834
+      }
+    ]
+  },
+  "figures": {
+    "pr_and_escalation_gain": "reports/figures/pr_and_escalation_gain.png",
+    "shap_beeswarm": "reports/figures/shap_beeswarm.png",
+    "top_phrases_plot": "reports/figures/top_phrases_restitution.png"
+  }
+}
